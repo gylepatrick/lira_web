@@ -1,145 +1,326 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>LIRA 2.0 - Liceo de Cagayan University Robotics Project</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
     <nav id="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">LIRA 2.0</a>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#background">Background</a></li>
-                <li><a href="#developers">Developers</a></li>
-                <li><a href="#commands">Commands</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+      <div class="container nav-container">
+        <a href="#" class="logo" data-content="nav-logo">LIRA 2.0</a>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home" data-content="nav-home">Home</a></li>
+          <li>
+            <a href="#background" data-content="nav-background">Background</a>
+          </li>
+          <li>
+            <a href="#developers" data-content="nav-developers">Developers</a>
+          </li>
+          <li><a href="#commands" data-content="nav-commands">Commands</a></li>
+          <li><a href="#chat" data-content="nav-chat">Chat</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
+      </div>
     </nav>
 
     <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="typewriter">Welcome to LIRA 2.0</h1>
-                <p>The Advanced Robotics Project by Liceo de Cagayan University Teachers</p>
-                <a href="#background" class="btn">Learn More</a>
-            </div>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="typewriter" data-content="hero-title">
+            Welcome to LIRA 2.0
+          </h1>
+          <p data-content="hero-subtitle">
+            The Advanced Robotics Project by Liceo de Cagayan University
+            Teachers
+          </p>
+          <a href="#background" class="btn" data-content="hero-button"
+            >Learn More</a
+          >
         </div>
+      </div>
     </section>
 
     <section id="visualization" class="section">
-        <div class="container">
-            <h2 class="section-title animate-in">3D Visualization of LIRA 2.0</h2>
-            <p class="animate-in" style="text-align: center; margin-bottom: 1rem; color: var(--gray);">Experience LIRA 2.0 in 3D. Use your mouse to rotate and zoom.</p>
-            
-            <div class="model-upload-container">
-                <!-- <label for="modelUpload" class="upload-label">
+      <div class="container">
+        <h2 class="section-title animate-in">3D Visualization of LIRA 2.0</h2>
+        <p
+          class="animate-in"
+          style="text-align: center; margin-bottom: 1rem; color: var(--gray)"
+        >
+          Experience LIRA 2.0 in 3D. Use your mouse or finger to rotate and
+          zoom.
+        </p>
+
+        <div class="model-upload-container">
+          <!-- <label for="modelUpload" class="upload-label">
                     Default Model (Click to Upload Your Own)
                 </label> -->
-                <input type="hidden" id="modelUpload" accept=".glb,.gltf">
-                <div class="upload-status" id="uploadStatus">Click above to load your SketchUp model</div>
-            </div>
-            
-            <div id="robot-canvas" class="robot-canvas"></div>
+          <input type="hidden" id="modelUpload" accept=".glb,.gltf" hidden />
+          <div class="upload-status" id="uploadStatus">
+            Click above to load your SketchUp model
+          </div>
         </div>
+
+        <div id="robot-canvas" class="robot-canvas"></div>
+      </div>
     </section>
 
     <section id="background">
-        <div class="container">
-            <h2 class="section-title animate-in">Background</h2>
-            <div class="background-content">
-                <div class="background-text fade-in-left">
-                    <p>LIRA 2.0 is a cutting-edge robotics project developed by dedicated teachers at Liceo de Cagayan University. This innovative robot represents the culmination of years of research and development in artificial intelligence, mechanical engineering, and programming. Designed to assist in educational settings, LIRA 2.0 combines advanced sensors, intuitive controls, and versatile functionality to enhance learning experiences.</p>
-                    <button class="read-aloud" data-text="LIRA 2.0 is a cutting-edge robotics project developed by dedicated teachers at Liceo de Cagayan University. This innovative robot represents the culmination of years of research and development in artificial intelligence, mechanical engineering, and programming. Designed to assist in educational settings, LIRA 2.0 combines advanced sensors, intuitive controls, and versatile functionality to enhance learning experiences.">🔊 Read Aloud</button>
-                </div>
-                <div class="feature-list fade-in-right">
-                    <div class="feature-card">
-                        <h4>Key Features</h4>
-                        <ul>
-                            <li>Advanced AI capabilities</li>
-                            <li>Multiple sensor integration</li>
-                            <li>Voice command recognition</li>
-                            <li>Autonomous navigation</li>
-                        </ul>
-                    </div>
-                    <div class="feature-card">
-                        <h4>Applications</h4>
-                        <ul>
-                            <li>Educational demonstrations</li>
-                            <li>Interactive learning tools</li>
-                            <li>Research and experimentation</li>
-                            <li>STEM outreach programs</li>
-                        </ul>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title animate-in" data-content="background-title">
+          Background
+        </h2>
+        <div class="background-content">
+          <div class="background-text fade-in-left">
+            <p data-content="background-description">
+              LIRA 2.0 is a cutting-edge robotics project developed by dedicated
+              teachers at Liceo de Cagayan University. This innovative robot
+              represents the culmination of years of research and development in
+              artificial intelligence, mechanical engineering, and programming.
+              Designed to assist in educational settings, LIRA 2.0 combines
+              advanced sensors, intuitive controls, and versatile functionality
+              to enhance learning experiences.
+            </p>
+            <button
+              class="read-aloud"
+              data-text=""
+              data-content="background-read-text"
+            >
+              🔊 Read Aloud
+            </button>
+          </div>
+          <div class="feature-list fade-in-right">
+            <div class="feature-card">
+              <h4 data-content="features-title">Key Features</h4>
+              <ul data-content="features-list">
+                <li>Advanced AI capabilities</li>
+                <li>Multiple sensor integration</li>
+                <li>Voice command recognition</li>
+                <li>Autonomous navigation</li>
+              </ul>
             </div>
+            <div class="feature-card">
+              <h4 data-content="applications-title">Applications</h4>
+              <ul data-content="applications-list">
+                <li>Educational demonstrations</li>
+                <li>Interactive learning tools</li>
+                <li>Research and experimentation</li>
+                <li>STEM outreach programs</li>
+              </ul>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <section id="developers">
-        <div class="container">
-            <h2 class="section-title animate-in">Meet the Developers</h2>
-            <div class="developers-grid">
-                <div class="developer-card animate-in">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtIU7E3x2EYvNYP_dM2NVGvkBLsNT0_P6B1w&s" alt="Developer 1">
-                    <h3>Dr. John Smith</h3>
-                    <p style="color: var(--primary); font-weight: 600;">Lead Robotics Engineer</p>
-                    <p>Specializes in AI and machine learning integration.</p>
-                </div>
-                <div class="developer-card animate-in">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtIU7E3x2EYvNYP_dM2NVGvkBLsNT0_P6B1w&s" alt="Developer 2">
-                    <h3>Prof. Jane Doe</h3>
-                    <p style="color: var(--primary); font-weight: 600;">Mechanical Design Specialist</p>
-                    <p>Expert in robotic hardware and sensor systems.</p>
-                </div>
-                <div class="developer-card animate-in">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtIU7E3x2EYvNYP_dM2NVGvkBLsNT0_P6B1w&s" alt="Developer 3">
-                    <h3>Mr. Alex Johnson</h3>
-                    <p style="color: var(--primary); font-weight: 600;">Software Developer</p>
-                    <p>Focuses on programming and user interface development.</p>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="section-title animate-in" data-content="developers-title">
+          Meet the Developers
+        </h2>
+        <div class="developers-grid" data-content="developers-grid">
+          <div class="developer-card animate-in">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtIU7E3x2EYvNYP_dM2NVGvkBLsNT0_P6B1w&s"
+              alt="Developer 1"
+            />
+            <h3 data-content="developer-1-name">Dr. John Smith</h3>
+            <p
+              style="color: var(--primary); font-weight: 600"
+              data-content="developer-1-role"
+            >
+              Lead Robotics Engineer
+            </p>
+            <p data-content="developer-1-description">
+              Specializes in AI and machine learning integration.
+            </p>
+          </div>
+          <div class="developer-card animate-in">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtIU7E3x2EYvNYP_dM2NVGvkBLsNT0_P6B1w&s"
+              alt="Developer 2"
+            />
+            <h3 data-content="developer-2-name">Prof. Jane Doe</h3>
+            <p
+              style="color: var(--primary); font-weight: 600"
+              data-content="developer-2-role"
+            >
+              Mechanical Design Specialist
+            </p>
+            <p data-content="developer-2-description">
+              Expert in robotic hardware and sensor systems.
+            </p>
+          </div>
+          <div class="developer-card animate-in">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtIU7E3x2EYvNYP_dM2NVGvkBLsNT0_P6B1w&s"
+              alt="Developer 3"
+            />
+            <h3 data-content="developer-3-name">Mr. Alex Johnson</h3>
+            <p
+              style="color: var(--primary); font-weight: 600"
+              data-content="developer-3-role"
+            >
+              Software Developer
+            </p>
+            <p data-content="developer-3-description">
+              Focuses on programming and user interface development.
+            </p>
+          </div>
         </div>
+      </div>
     </section>
 
     <section id="commands">
-        <div class="container">
-            <h2 class="section-title animate-in">Sample Commands</h2>
-            <p style="text-align: center; margin-bottom: 3rem; color: var(--gray);" class="animate-in">Here are some example commands you can use with LIRA 2.0. These demonstrate the robot's capabilities and how to interact with it.</p>
-            <div class="commands-container fade-in-left">
-                
-                <div class="command-category">
-                    <h5>Voice Commands</h5>
-                    <ul>
-                        <li><code>"Hello LIRA"</code> - Greet the robot</li>
-                        <li><code>"Who's your developer?"</code> - Get information about the developers</li>
-                        <li><code>"Tell me a joke"</code> - Fun interaction</li>
-                    </ul>
-                </div>
-                <button class="read-aloud" data-text="Here are some example commands you can use with LIRA 2.0. Voice Commands: Hello LIRA - Greet the robot, What's the temperature? - Get environmental data, Tell me a joke - Fun interaction.">🔊 Read Commands Aloud</button>
-            </div>
+      <div class="container">
+        <h2 class="section-title animate-in" data-content="commands-title">
+          Sample Commands
+        </h2>
+        <p
+          style="text-align: center; margin-bottom: 3rem; color: var(--gray)"
+          class="animate-in"
+          data-content="commands-description"
+        >
+          Here are some example commands you can use with LIRA 2.0. These
+          demonstrate the robot's capabilities and how to interact with it.
+        </p>
+        <div class="commands-container fade-in-left">
+          <div class="command-category">
+            <h5 data-content="commands-category-title">Voice Commands</h5>
+            <ul data-content="commands-list">
+              <li><code>"Hello LIRA"</code> - Greet the robot</li>
+              <li>
+                <code>"Who's your developer?"</code> - Get information about the
+                developers
+              </li>
+              <li><code>"Tell me a joke"</code> - Fun interaction</li>
+            </ul>
+          </div>
+          <button
+            class="read-aloud"
+            data-text=""
+            data-content="commands-read-text"
+          >
+            🔊 Read Commands Aloud
+          </button>
         </div>
+      </div>
+    </section>
+
+    <section id="chat" class="section">
+      <div class="container">
+        <h2 class="section-title animate-in" data-content="chat-title">
+          Chat with LIRA 2.0
+        </h2>
+        <p
+          class="animate-in"
+          style="text-align: center; margin-bottom: 2rem; color: var(--gray)"
+        >
+          Interact with LIRA 2.0 using natural language. Type your message or
+          use voice input.
+        </p>
+
+        <div class="chat-container">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+              <div class="message-avatar">🤖</div>
+              <div class="message-content">
+                <p>Hello! I'm LIRA 2.0. How can I assist you today?</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-controls">
+            <button
+              id="voiceToggle"
+              class="voice-toggle active"
+              title="Toggle Voice Responses"
+            >
+              🔊 Voice: ON
+            </button>
+            <select id="voiceSelect" class="voice-select">
+              <option value="">Default Voice</option>
+            </select>
+            <div class="voice-settings">
+              <label>
+                Speed:
+                <input
+                  type="range"
+                  id="voiceRate"
+                  min="0.5"
+                  max="2"
+                  step="0.1"
+                  value="1"
+                />
+              </label>
+              <label>
+                Pitch:
+                <input
+                  type="range"
+                  id="voicePitch"
+                  min="0"
+                  max="2"
+                  step="0.1"
+                  value="1"
+                />
+              </label>
+              <label>
+                Volume:
+                <input
+                  type="range"
+                  id="voiceVolume"
+                  min="0"
+                  max="1"
+                  step="0.1"
+                  value="0.8"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="chat-input-container">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Type your message here..."
+              class="chat-input"
+            />
+            <button id="voiceButton" class="voice-button">🎤</button>
+            <button
+              id="speakButton"
+              class="speak-button"
+              title="Speak your message"
+            >
+              🔊
+            </button>
+            <button id="sendButton" class="send-button">Send</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2026 Liceo de Cagayan University. All rights reserved.</p>
-            <p>Made with ❤️ by Gyle Patrick Lukinhay</p>
-        </div>
+      <div class="container">
+        <p data-content="footer-copyright">
+          &copy; 2026 Liceo de Cagayan University. All rights reserved.
+        </p>
+        <p data-content="footer-credits">
+          Made with ❤️ by the LIRA Development Team
+        </p>
+      </div>
     </footer>
 
     <script src="js/script.js"></script>
@@ -147,5 +328,5 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/controls/OrbitControls.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/loaders/GLTFLoader.min.js"></script>
-</body>
+  </body>
 </html>
