@@ -843,21 +843,22 @@ footer p {
     font-size: 2rem;
   }
 
-    .voice-controls {
-      flex-direction: column;
-      gap: 0.5rem;
-      padding: 0.5rem;
-    }
+  .voice-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
 
-    .voice-settings {
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+  .voice-settings {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 
-    .voice-settings label {
-      font-size: 0.7rem;
-    }
+  .voice-settings label {
+    font-size: 0.7rem;
+  }
 
-    .voice-settings input[type="range"] {
-      width: 50px;
-    }
+  .voice-settings input[type="range"] {
+    width: 50px;
+  }
+}
